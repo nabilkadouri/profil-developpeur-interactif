@@ -44,6 +44,10 @@ import androidx.compose.material3.OutlinedTextField
 import com.example.exercicescompose.data.Profile
 import com.example.exercicescompose.data.Project
 import com.example.exercicescompose.data.fakeProfiles
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 
 // Écran principal : stateless, il reçoit les valeurs et les actions en paramètres
 @Composable
@@ -108,7 +112,13 @@ fun ProfileScreen(
                 }
             )
         }
-        item { ContactSection(email = profile.email) }
+        item {
+            ContactSection(
+                email = profile.email,
+                location = profile.location,
+                isAvailable = profile.isAvailable
+            )
+        }
         item {
             ProfileActionButton(
                 onClick = { /* Plus tard : envoyer un message */ }
@@ -211,9 +221,16 @@ fun ProjectCard(
     }
 }
 
-// Représente la zone contact (email en lecture seule)
+// Zone contact : garde son propre petit état (ouvert / fermé)
 @Composable
-fun ContactSection(email: String, modifier: Modifier = Modifier) {
+fun ContactSection(
+    email: String,
+    location: String,
+    isAvailable: Boolean,
+    modifier: Modifier = Modifier
+) {
+    var showContact by rememberSaveable { mutableStateOf(false) }
+
     Card(
         shape = MaterialTheme.shapes.medium,
         modifier = modifier.fillMaxWidth()
@@ -228,14 +245,32 @@ fun ContactSection(email: String, modifier: Modifier = Modifier) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = "Contact", style = MaterialTheme.typography.titleMedium)
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            OutlinedTextField(
-                value = email,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text("Email") },
-                modifier = Modifier.fillMaxWidth()
-            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(onClick = { showContact = !showContact }) {
+                Text(
+                    text = if (showContact) {
+                        "Masquer les informations de contact"
+                    } else {
+                        "Afficher les informations de contact"
+                    }
+                )
+            }
+            if (showContact) {
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Email") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(text = "Localisation : $location", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = if (isAvailable) "Disponible pour un stage" else "Pas disponible pour le moment",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
     }
 }
