@@ -1,4 +1,4 @@
-package com.example.exercicescompose
+package com.example.exercicescompose.ui.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
@@ -41,6 +41,9 @@ import com.example.exercicescompose.ui.theme.ExercicesComposeTheme
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
+import com.example.exercicescompose.data.Profile
+import com.example.exercicescompose.data.Project
+import com.example.exercicescompose.data.fakeProfiles
 
 // Représente l'écran principal : une liste qui défile
 @Composable

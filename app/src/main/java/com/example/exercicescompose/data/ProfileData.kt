@@ -1,4 +1,6 @@
-package com.example.exercicescompose
+package com.example.exercicescompose.data
+
+import com.example.exercicescompose.R
 
 val fakeProfiles = listOf(
     Profile(

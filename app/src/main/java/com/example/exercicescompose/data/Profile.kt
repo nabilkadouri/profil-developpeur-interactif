@@ -1,4 +1,4 @@
-package com.example.exercicescompose
+package com.example.exercicescompose.data
 
 data class Profile(
     val fullName: String,
