@@ -8,10 +8,13 @@ data class Profile(
     val isAvailable: Boolean,
     val avatarRes: Int,
     val email: String,
+    val location: String,
     val projects: List<Project>
 )
 
 data class Project(
+    val id: Int,
     val title: String,
-    val description: String
+    val description: String,
+    val technologies: List<String>
 )

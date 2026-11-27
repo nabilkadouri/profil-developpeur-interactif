@@ -9,10 +9,32 @@ val fakeProfiles = listOf(
         isAvailable = true,
         avatarRes = R.drawable.avatar_lea,
         email = "lea@profile.com",
+        location = "Rodez, Aveyron",
         projects = listOf(
-            Project(title = "MesProduits", description = "Appli de liste de produits en Compose."),
-            Project(title = "Météo Express", description = "Écran météo simple avec icônes et cartes."),
-            Project(title = "Ma Recette", description = "Fiche recette avec ingrédients et étapes.")
+            Project(
+                id = 1,
+                title = "MesProduits",
+                description = "Appli de liste de produits en Compose.",
+                technologies = listOf("Kotlin", "Compose")
+            ),
+            Project(
+                id = 2,
+                title = "Météo Express",
+                description = "Écran météo simple avec icônes et cartes.",
+                technologies = listOf("Kotlin", "Compose", "Material 3")
+            ),
+            Project(
+                id = 3,
+                title = "Ma Recette",
+                description = "Fiche recette avec ingrédients et étapes.",
+                technologies = listOf("Kotlin", "XML")
+            ),
+            Project(
+                id = 4,
+                title = "Portfolio Web",
+                description = "Mon site personnel pour présenter mes projets.",
+                technologies = listOf("HTML", "CSS", "JavaScript")
+            )
         )
     ),
     Profile(
@@ -23,9 +45,20 @@ val fakeProfiles = listOf(
         isAvailable = false,
         avatarRes = R.drawable.avatar_tom,
         email = "tom@profile.com",
+        location = "Toulouse, Haute-Garonne",
         projects = listOf(
-            Project(title = "Refonte BankApp", description = "Nouvelle maquette d'une appli bancaire."),
-            Project(title = "Kit d'icônes", description = "50 icônes simples pour une appli mobile.")
+            Project(
+                id = 5,
+                title = "Refonte BankApp",
+                description = "Nouvelle maquette d'une appli bancaire.",
+                technologies = listOf("Figma", "Prototypage")
+            ),
+            Project(
+                id = 6,
+                title = "Kit d'icônes",
+                description = "50 icônes simples pour une appli mobile.",
+                technologies = listOf("Figma", "Illustrator")
+            )
         )
     )
 )
