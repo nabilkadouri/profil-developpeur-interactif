@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.exercicescompose.ui.screens.ProfileScreen
+import com.example.exercicescompose.ui.screens.ProfileContainer
 import com.example.exercicescompose.ui.theme.ExercicesComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ExercicesComposeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ProfileScreen(
+                    ProfileContainer(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -26,4 +26,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-

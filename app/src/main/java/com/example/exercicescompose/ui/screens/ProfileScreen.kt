@@ -45,11 +45,18 @@ import com.example.exercicescompose.data.Profile
 import com.example.exercicescompose.data.Project
 import com.example.exercicescompose.data.fakeProfiles
 
-// Représente l'écran principal : une liste qui défile
+// Écran principal : stateless, il reçoit les valeurs et les actions en paramètres
 @Composable
 fun ProfileScreen(
-    modifier: Modifier = Modifier,
-    profile: Profile = fakeProfiles[0]
+    profile: Profile,
+    projects: List<Project>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showOnlyFavorites: Boolean,
+    onToggleFavoriteFilter: () -> Unit,
+    favoriteProjectIds: List<Int>,
+    onFavoriteClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -60,8 +67,46 @@ fun ProfileScreen(
         item { SectionTitle(title = "Compétences") }
         item { SkillsRow(skills = profile.skills) }
         item { SectionTitle(title = "Projets") }
-        items(profile.projects) { project ->
-            ProjectCard(project = project)
+        item {
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = onSearchQueryChange,
+                label = { Text(text = "Rechercher un projet ou une technologie") },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        item {
+            Button(onClick = onToggleFavoriteFilter) {
+                Text(
+                    text = if (showOnlyFavorites) {
+                        "Afficher tous les projets"
+                    } else {
+                        "Afficher uniquement les favoris"
+                    }
+                )
+            }
+        }
+        item {
+            Text(
+                text = if (projects.size <= 1) {
+                    "${projects.size} projet affiché"
+                } else {
+                    "${projects.size} projets affichés"
+                },
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        items(
+            items = projects,
+            key = { project -> project.id }
+        ) { project ->
+            ProjectCard(
+                project = project,
+                isFavorite = favoriteProjectIds.contains(project.id),
+                onFavoriteClick = {
+                    onFavoriteClick(project.id)
+                }
+            )
         }
         item { ContactSection(email = profile.email) }
         item {
@@ -121,25 +166,47 @@ fun SkillsRow(skills: List<String>, modifier: Modifier = Modifier) {
     }
 }
 
-// Représente un projet (élément réutilisable de la liste)
+// Représente UN projet, avec son bouton favori
 @Composable
-fun ProjectCard(project: Project, modifier: Modifier = Modifier) {
+fun ProjectCard(
+    project: Project,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Card(
         shape = MaterialTheme.shapes.medium,
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // Étoile colorée si favori, grise sinon
                 Icon(
                     imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
+                    contentDescription = if (isFavorite) "Favori" else null,
+                    tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = project.title, style = MaterialTheme.typography.titleMedium)
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(text = project.description, style = MaterialTheme.typography.bodyMedium)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Technologies : ${project.technologies.joinToString(", ")}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(onClick = onFavoriteClick) {
+                Text(
+                    text = if (isFavorite) {
+                        "Retirer des favoris"
+                    } else {
+                        "Ajouter aux favoris"
+                    }
+                )
+            }
         }
     }
 }
@@ -269,20 +336,47 @@ fun ProfileDescription(description: String, modifier: Modifier = Modifier) {
     )
 }
 
-// Preview en mode clair
-@Preview(showBackground = true, name = "Léa - clair", heightDp = 1000)
+// Preview 1 : recherche vide, tous les projets, aucun favori
+@Preview(showBackground = true, name = "1 - Tous les projets (clair)", heightDp = 1400)
 @Composable
-fun ProfileLightPreview() {
+fun ProfileAllProjectsPreview() {
     ExercicesComposeTheme(darkTheme = false) {
-        Surface { ProfileScreen(profile = fakeProfiles[0]) }
+        Surface {
+            ProfileScreen(
+                profile = fakeProfiles[0],
+                projects = fakeProfiles[0].projects,
+                searchQuery = "",
+                onSearchQueryChange = {},
+                showOnlyFavorites = false,
+                onToggleFavoriteFilter = {},
+                favoriteProjectIds = emptyList(),
+                onFavoriteClick = {}
+            )
+        }
     }
 }
 
-// Preview en mode sombre
-@Preview(showBackground = true, name = "Tom - sombre", uiMode = Configuration.UI_MODE_NIGHT_YES, heightDp = 1000)
+// Preview 2 : recherche active, filtre favoris activé, 2 favoris
+@Preview(
+    showBackground = true,
+    name = "2 - Recherche + favoris (sombre)",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    heightDp = 1400
+)
 @Composable
-fun ProfileDarkPreview() {
+fun ProfileFavoritesPreview() {
     ExercicesComposeTheme(darkTheme = true) {
-        Surface { ProfileScreen(profile = fakeProfiles[1]) }
+        Surface {
+            ProfileScreen(
+                profile = fakeProfiles[0],
+                projects = fakeProfiles[0].projects.take(2),
+                searchQuery = "Kotlin",
+                onSearchQueryChange = {},
+                showOnlyFavorites = true,
+                onToggleFavoriteFilter = {},
+                favoriteProjectIds = listOf(1, 2),
+                onFavoriteClick = {}
+            )
+        }
     }
 }
